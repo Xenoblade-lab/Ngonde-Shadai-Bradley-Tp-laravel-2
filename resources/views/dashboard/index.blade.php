@@ -1,8 +1,3 @@
-{{--
-    EXERCICE — Questions 1, 5, 6 & 7 : Accueil dashboard (route dashboard.index)
-    @extends('dashboard') : layout admin uniquement — ne pas utiliser @extends('app').
-    @section('page_title') : titre affiché dans la topbar (composant Question 3).
---}}
 @extends('dashboard')
 
 @section('title', 'Dashboard — Le Blog')
@@ -12,23 +7,23 @@
 <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-label">Articles publiés</div>
-                    <div class="stat-value">26</div>
-                    <div class="stat-change up">↑ Sur 50 total</div>
+                    <div class="stat-value">{{ $postsCount }}</div>
+                    <div class="stat-change up">↑ Total en base</div>
                 </div>
                 <div class="stat-card green">
                     <div class="stat-label">Commentaires</div>
-                    <div class="stat-value">250</div>
-                    <div class="stat-change">5 par article en moyenne</div>
+                    <div class="stat-value">{{ $commentsCount }}</div>
+                    <div class="stat-change">Total en base</div>
                 </div>
                 <div class="stat-card orange">
                     <div class="stat-label">Utilisateurs</div>
-                    <div class="stat-value">305</div>
-                    <div class="stat-change up">↑ +12 ce mois</div>
+                    <div class="stat-value">{{ $usersCount }}</div>
+                    <div class="stat-change up">↑ Total en base</div>
                 </div>
                 <div class="stat-card yellow">
                     <div class="stat-label">Catégories</div>
-                    <div class="stat-value">5</div>
-                    <div class="stat-change">10 articles / catégorie</div>
+                    <div class="stat-value">{{ $categoriesCount }}</div>
+                    <div class="stat-change">Total en base</div>
                 </div>
             </div>
 
@@ -48,36 +43,26 @@
                             </tr>
                         </thead>
                         <tbody>
+                            @foreach ($articles as $article)
                             <tr>
-                                <td class="truncate">Excepturi eligendi aliquid iste laboriosam</td>
-                                <td class="text-muted">Optio</td>
-                                <td><span class="badge badge-published">Publié</span></td>
-                                <td class="text-muted">15 jul. 2015</td>
+                                <td class="truncate">{{ $article->title }}</td>
+                                <td class="text-muted">{{ $article->category->name }}</td>
+                                <td>
+                                    @if($article->published_at)
+                                    <span class="badge badge-published">Publié</span>
+                                    @else
+                                    <span class="badge badge-draft">Brouillon</span>
+                                    @endif
+                                </td>
+                                <td class="text-muted">
+                                    @if($article->published_at)
+                                    {{ $article->published_at->translatedFormat('j M. Y') }}
+                                    @else
+                                    —
+                                    @endif
+                                </td>
                             </tr>
-                            <tr>
-                                <td class="truncate">Aut repellat ut qui et</td>
-                                <td class="text-muted">Aperiam</td>
-                                <td><span class="badge badge-published">Publié</span></td>
-                                <td class="text-muted">8 oct. 2019</td>
-                            </tr>
-                            <tr>
-                                <td class="truncate">Dignissimos et eaque aut sed fugiat et</td>
-                                <td class="text-muted">Optio</td>
-                                <td><span class="badge badge-published">Publié</span></td>
-                                <td class="text-muted">23 sep. 1988</td>
-                            </tr>
-                            <tr>
-                                <td class="truncate">Aut eveniet libero autem voluptatum eos</td>
-                                <td class="text-muted">Optio</td>
-                                <td><span class="badge badge-draft">Brouillon</span></td>
-                                <td class="text-muted">—</td>
-                            </tr>
-                            <tr>
-                                <td class="truncate">Veritatis ut corrupti minus harum</td>
-                                <td class="text-muted">Optio</td>
-                                <td><span class="badge badge-published">Publié</span></td>
-                                <td class="text-muted">6 fév. 1984</td>
-                            </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
@@ -90,39 +75,22 @@
                         <div class="activity-item">
                             <div class="activity-dot green"></div>
                             <div>
-                                <div class="activity-text">Nouvel article publié par <strong>Jacklyn Lueilwitz</strong>
-                                </div>
-                                <div class="activity-time">Il y a 2 heures</div>
+                                <div class="activity-text">Base de données initialisée avec <strong>{{ $postsCount }} articles</strong></div>
+                                <div class="activity-time">Données dynamiques</div>
                             </div>
                         </div>
                         <div class="activity-item">
                             <div class="activity-dot"></div>
                             <div>
-                                <div class="activity-text">Nouveau commentaire sur <strong>Excepturi
-                                        eligendi...</strong></div>
-                                <div class="activity-time">Il y a 4 heures</div>
+                                <div class="activity-text"><strong>{{ $commentsCount }}</strong> commentaires enregistrés</div>
+                                <div class="activity-time">Données dynamiques</div>
                             </div>
                         </div>
                         <div class="activity-item">
                             <div class="activity-dot orange"></div>
                             <div>
-                                <div class="activity-text">Nouvel utilisateur inscrit : <strong>Mikel Lynch</strong>
-                                </div>
-                                <div class="activity-time">Il y a 6 heures</div>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-dot green"></div>
-                            <div>
-                                <div class="activity-text">Article modifié par <strong>Dr. Travon Kirlin</strong></div>
-                                <div class="activity-time">Hier à 14:32</div>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-dot"></div>
-                            <div>
-                                <div class="activity-text">5 nouveaux commentaires en attente de modération</div>
-                                <div class="activity-time">Hier à 09:15</div>
+                                <div class="activity-text"><strong>{{ $usersCount }}</strong> utilisateurs inscrits</div>
+                                <div class="activity-time">Données dynamiques</div>
                             </div>
                         </div>
                     </div>

@@ -9,6 +9,13 @@ class Post extends Model
 {
     use HasFactory;
 
+    protected function casts(): array
+    {
+        return [
+            'published_at' => 'datetime',
+        ];
+    }
+
     public function category()
     {
         return $this->belongsTo(Category::class);

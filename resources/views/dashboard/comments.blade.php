@@ -12,7 +12,7 @@
                 <div class="stat-card">
                     <div class="stat-icon">◇</div>
                     <div class="stat-info">
-                        <div class="stat-num">250</div>
+                        <div class="stat-num">{{ $comments->count() }}</div>
                         <div class="stat-lbl">Total</div>
                     </div>
                 </div>
@@ -40,10 +40,7 @@
             </div>
 
             <div class="tabs">
-                <button class="tab active">Tous (250)</button>
-                <button class="tab">En attente (24)</button>
-                <button class="tab">Approuvés (218)</button>
-                <button class="tab">Spam (8)</button>
+                <button class="tab active">Tous ({{ $comments->count() }})</button>
             </div>
 
             <div class="toolbar">
@@ -58,167 +55,27 @@
             </div>
 
             <div class="comments-list">
-
-                <div class="comment-row pending">
-                    <div class="c-avatar" style="background:#E67E22;color:#fff">WR</div>
-                    <div>
-                        <div class="c-meta">
-                            <span class="c-author">Weldon Walter</span>
-                            <span class="badge badge-pending">En attente</span>
-                            <span class="c-date">17 avr. 2026 à 06:35</span>
-                        </div>
-                        <div class="c-article">Sur : <a href="{{ route('articles.show', 'excepturi-eligendi-aliquid-iste-laboriosam') }}">Sed molestiae omnis ratione ea enim ea</a></div>
-                        <div class="c-text" style="margin-top:0.5rem">Molestiae modi minus molestiae. Perspiciatis
-                            blanditiis libero earum quod eos omnis placeat nesciunt.</div>
-                    </div>
-                    <div class="c-actions">
-                        <button class="btn btn-success" onclick="openView()">Voir</button>
-                        <button class="btn btn-success" style="color:var(--success)">✓</button>
-                        <button class="btn btn-warning">Spam</button>
-                        <button class="btn btn-danger">✕</button>
-                    </div>
-                </div>
-
-                <div class="comment-row pending">
-                    <div class="c-avatar" style="background:#8E44AD;color:#fff">SF</div>
-                    <div>
-                        <div class="c-meta">
-                            <span class="c-author">Sherman Feeney</span>
-                            <span class="badge badge-pending">En attente</span>
-                            <span class="c-date">17 avr. 2026 à 06:35</span>
-                        </div>
-                        <div class="c-article">Sur : <a href="{{ route('articles.show', 'excepturi-eligendi-aliquid-iste-laboriosam') }}">Sed molestiae omnis ratione ea enim ea</a>
-                        </div>
-                        <div class="c-text" style="margin-top:0.5rem">Quis nemo architecto ea rerum iusto nulla. Vel
-                            ut soluta ipsum nihil aut natus suscipit explicabo perspiciatis.</div>
-                    </div>
-                    <div class="c-actions">
-                        <button class="btn btn-success" onclick="openView()">Voir</button>
-                        <button class="btn btn-success">✓</button>
-                        <button class="btn btn-warning">Spam</button>
-                        <button class="btn btn-danger">✕</button>
-                    </div>
-                </div>
-
+                @foreach ($comments as $comment)
+                @php
+                    $initials = collect(explode(' ', $comment->user->name))->map(fn ($w) => Str::upper(Str::substr($w, 0, 1)))->take(2)->join('');
+                @endphp
                 <div class="comment-row approved">
-                    <div class="c-avatar" style="background:#27AE60;color:#fff">VK</div>
+                    <div class="c-avatar" style="background:#{{ substr(md5($comment->user->name), 0, 6) }};color:#fff">{{ $initials }}</div>
                     <div>
                         <div class="c-meta">
-                            <span class="c-author">Veronica Kunze</span>
-                            <span class="badge badge-approved">Approuvé</span>
-                            <span class="c-date">17 avr. 2026 à 06:35</span>
+                            <span class="c-author">{{ $comment->user->name }}</span>
+                            <span class="badge badge-approved">Publié</span>
+                            <span class="c-date">{{ $comment->created_at->translatedFormat('j M. Y à H:i') }}</span>
                         </div>
-                        <div class="c-article">Sur : <a href="{{ route('articles.show', 'excepturi-eligendi-aliquid-iste-laboriosam') }}">Sed molestiae omnis ratione ea enim ea</a>
-                        </div>
-                        <div class="c-text" style="margin-top:0.5rem">Iure atque aspernatur aliquid dolor id. Officiis
-                            expedita pariatur aperiam commodi eligendi.</div>
+                        <div class="c-article">Sur : <a href="{{ route('articles.show', $comment->post->slug) }}">{{ $comment->post->title }}</a></div>
+                        <div class="c-text" style="margin-top:0.5rem">{{ Str::limit($comment->content, 200) }}</div>
                     </div>
                     <div class="c-actions">
                         <button class="btn btn-success" onclick="openView()">Voir</button>
-                        <button class="btn btn-warning">Spam</button>
                         <button class="btn btn-danger">✕</button>
                     </div>
                 </div>
-
-                <div class="comment-row approved">
-                    <div class="c-avatar" style="background:#2E86AB;color:#fff">HB</div>
-                    <div>
-                        <div class="c-meta">
-                            <span class="c-author">Henriette Bode</span>
-                            <span class="badge badge-approved">Approuvé</span>
-                            <span class="c-date">17 avr. 2026 à 06:35</span>
-                        </div>
-                        <div class="c-article">Sur : <a href="{{ route('articles.show', 'excepturi-eligendi-aliquid-iste-laboriosam') }}">Sed molestiae omnis ratione ea enim ea</a>
-                        </div>
-                        <div class="c-text" style="margin-top:0.5rem">Omnis aut voluptates dolor et sapiente. Tenetur
-                            eligendi earum qui sunt qui facilis unde iure perferendis.</div>
-                    </div>
-                    <div class="c-actions">
-                        <button class="btn btn-success" onclick="openView()">Voir</button>
-                        <button class="btn btn-warning">Spam</button>
-                        <button class="btn btn-danger">✕</button>
-                    </div>
-                </div>
-
-                <div class="comment-row approved">
-                    <div class="c-avatar" style="background:#C0392B;color:#fff">DE</div>
-                    <div>
-                        <div class="c-meta">
-                            <span class="c-author">Dr. Evert Yost</span>
-                            <span class="badge badge-approved">Approuvé</span>
-                            <span class="c-date">17 avr. 2026 à 06:35</span>
-                        </div>
-                        <div class="c-article">Sur : <a href="{{ route('articles.show', 'excepturi-eligendi-aliquid-iste-laboriosam') }}">Sed molestiae omnis ratione ea enim ea</a>
-                        </div>
-                        <div class="c-text" style="margin-top:0.5rem">Aspernatur vero ratione et qui qui architecto.
-                            Aut amet repellendus totam molestiae error doloremque qui aspernatur.</div>
-                    </div>
-                    <div class="c-actions">
-                        <button class="btn btn-success" onclick="openView()">Voir</button>
-                        <button class="btn btn-warning">Spam</button>
-                        <button class="btn btn-danger">✕</button>
-                    </div>
-                </div>
-
-                <div class="comment-row spam">
-                    <div class="c-avatar" style="background:#555;color:#fff">??</div>
-                    <div>
-                        <div class="c-meta">
-                            <span class="c-author">Colt Christiansen</span>
-                            <span class="badge badge-spam">Spam</span>
-                            <span class="c-date">17 avr. 2026 à 07:12</span>
-                        </div>
-                        <div class="c-article">Sur : <a href="#">Sit ad perferendis possimus ut</a></div>
-                        <div class="c-text" style="margin-top:0.5rem">Numquam at excepturi id. Click here to win free
-                            prizes!!! Lorem ipsum dolor sit amet consectetur...</div>
-                    </div>
-                    <div class="c-actions">
-                        <button class="btn btn-success" onclick="openView()">Voir</button>
-                        <button class="btn btn-success">Restaurer</button>
-                        <button class="btn btn-danger">Suppr. déf.</button>
-                    </div>
-                </div>
-
-                <div class="comment-row approved">
-                    <div class="c-avatar" style="background:#1ABC9C;color:#fff">CC</div>
-                    <div>
-                        <div class="c-meta">
-                            <span class="c-author">Julien Prohaska</span>
-                            <span class="badge badge-approved">Approuvé</span>
-                            <span class="c-date">17 avr. 2026 à 09:44</span>
-                        </div>
-                        <div class="c-article">Sur : <a href="{{ route('articles.show', 'excepturi-eligendi-aliquid-iste-laboriosam') }}">Excepturi eligendi aliquid iste laboriosam</a>
-                        </div>
-                        <div class="c-text" style="margin-top:0.5rem">Ut reiciendis et totam animi sed commodi facere
-                            amet. Voluptatem itaque aut accusamus perspiciatis fugit.</div>
-                    </div>
-                    <div class="c-actions">
-                        <button class="btn btn-success" onclick="openView()">Voir</button>
-                        <button class="btn btn-warning">Spam</button>
-                        <button class="btn btn-danger">✕</button>
-                    </div>
-                </div>
-
-                <div class="comment-row pending">
-                    <div class="c-avatar" style="background:#9B59B6;color:#fff">LH</div>
-                    <div>
-                        <div class="c-meta">
-                            <span class="c-author">Lavinia Hickle</span>
-                            <span class="badge badge-pending">En attente</span>
-                            <span class="c-date">17 avr. 2026 à 11:22</span>
-                        </div>
-                        <div class="c-article">Sur : <a href="{{ route('articles.show', 'aut-repellat-ut-qui-et') }}">Aut repellat ut qui et</a></div>
-                        <div class="c-text" style="margin-top:0.5rem">Debitis cumque nihil est molestias iste et.
-                            Laudantium aliquam adipisci tempora suscipit voluptatem rem quos.</div>
-                    </div>
-                    <div class="c-actions">
-                        <button class="btn btn-success" onclick="openView()">Voir</button>
-                        <button class="btn btn-success">✓</button>
-                        <button class="btn btn-warning">Spam</button>
-                        <button class="btn btn-danger">✕</button>
-                    </div>
-                </div>
-
+                @endforeach
             </div>
 
             <div class="pagination">

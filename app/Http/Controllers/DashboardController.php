@@ -2,37 +2,68 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
+use App\Models\Comment;
+use App\Models\Post;
+use App\Models\User;
 
 class DashboardController extends Controller
 {
     /* Route : GET /dashboard — nom : dashboard.index */
     public function index()
     {
-        return view('dashboard.index');
+        $postsCount = Post::count();
+        $commentsCount = Comment::count();
+        $usersCount = User::count();
+        $categoriesCount = Category::count();
+
+        $articles = Post::with('category')
+            ->limit(7)
+            ->orderByDesc('id')
+            ->get();
+
+        return view('dashboard.index', compact(
+            'postsCount',
+            'commentsCount',
+            'usersCount',
+            'categoriesCount',
+            'articles'
+        ));
     }
 
     /* Route : GET /dashboard/articles — nom : dashboard.articles */
     public function articles()
     {
-        return view('dashboard.articles');
+        $articles = Post::with(['category', 'user'])
+            ->limit(10)
+            ->orderByDesc('id')
+            ->get();
+
+        return view('dashboard.articles', compact('articles'));
     }
 
     /* Route : GET /dashboard/categories — nom : dashboard.categories */
     public function categories()
     {
-        return view('dashboard.categories');
+        $categories = Category::withCount('posts')->get();
+
+        return view('dashboard.categories', compact('categories'));
     }
 
     /* Route : GET /dashboard/utilisateurs — nom : dashboard.users */
     public function users()
     {
-        return view('dashboard.users');
+        $users = User::all();
+
+        return view('dashboard.users', compact('users'));
     }
 
     /* Route : GET /dashboard/commentaires — nom : dashboard.comments */
     public function comments()
     {
-        return view('dashboard.comments');
+        $comments = Comment::with(['user', 'post'])->get();
+
+        return view('dashboard.comments', compact('comments'));
     }
 
     /* Route : GET /dashboard/reglages — nom : dashboard.settings */

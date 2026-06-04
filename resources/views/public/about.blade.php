@@ -1,13 +1,9 @@
-{{--
-    EXERCICE — Questions 1 & 7 : Page À propos (route about)
---}}
 @extends('app')
 
 @section('title', 'À propos — Le Blog')
 
 @section('content')
-<!-- HERO -->
-    <div class="about-hero">
+<div class="about-hero">
         <div class="hero-left">
             <div class="page-tag">Notre histoire</div>
             <h1 class="page-title">Un blog fait avec <em>soin</em></h1>
@@ -15,15 +11,15 @@
                 curiosité et une attention profonde au monde qui nous entoure.</p>
             <div class="hero-stats">
                 <div>
-                    <div class="stat-num">50</div>
+                    <div class="stat-num">{{ $postsCount }}</div>
                     <div class="stat-label">Articles</div>
                 </div>
                 <div>
-                    <div class="stat-num">305</div>
-                    <div class="stat-label">Lecteurs</div>
+                    <div class="stat-num">{{ $categoriesCount }}</div>
+                    <div class="stat-label">Catégories</div>
                 </div>
                 <div>
-                    <div class="stat-num">250</div>
+                    <div class="stat-num">{{ $commentsCount }}</div>
                     <div class="stat-label">Commentaires</div>
                 </div>
             </div>
@@ -37,7 +33,6 @@
         </div>
     </div>
 
-    <!-- MISSION -->
     <div class="mission-section">
         <div>
             <h2 class="section-heading">Notre mission</h2>
@@ -46,20 +41,19 @@
             <p>Le Blog est né d'une conviction simple : à l'heure où l'information se fragmente en fils courts et en
                 notifications incessantes, il reste un espace pour la pensée longue, pour les textes qui prennent le
                 temps d'explorer, de nuancer, de revenir en arrière.</p>
-            <p>Nous couvrons cinq grandes thématiques — Vitae, Dignissimos, Optio, Aperiam et Tenetur — qui sont autant
+            <p>Nous couvrons {{ $categoriesCount }} grandes thématiques qui sont autant
                 de manières d'appréhender notre époque. Pas de hiérarchie entre elles : chacune éclaire l'autre.</p>
             <div class="highlight">
                 "La qualité d'un article se mesure moins à sa longueur qu'à sa capacité de transformer légèrement la
                 façon dont on regarde les choses."
             </div>
-            <p>Notre équipe est composée d'auteurs aux profils variés — chercheurs, praticiens, passionnés — qui
+            <p>Notre équipe est composée de {{ $usersCount }} auteurs aux profils variés — chercheurs, praticiens, passionnés — qui
                 partagent une même exigence de clarté et une même curiosité pour ce qui résiste à la simplification.</p>
             <p>Chaque article est relu, discuté, souvent réécrit. Ce soin, nous le considérons comme un respect dû au
                 lecteur.</p>
         </div>
     </div>
 
-    <!-- VALUES -->
     <div class="values-section">
         <div class="values-header">
             <div class="values-tag">Ce qui nous guide</div>
@@ -105,65 +99,29 @@
         </div>
     </div>
 
-    <!-- TEAM -->
+    @if($users->isNotEmpty())
     <div class="team-section">
         <div class="team-header">
             <h2 class="team-title">L'équipe</h2>
-            <span class="team-count">Quelques auteurs réguliers</span>
+            <span class="team-count">{{ $users->count() }} auteur{{ $users->count() > 1 ? 's' : '' }}</span>
         </div>
         <div class="team-grid">
+            @foreach ($users as $user)
+            @php
+                $initials = collect(explode(' ', $user->name))->map(fn ($w) => Str::upper(Str::substr($w, 0, 1)))->take(2)->join('');
+                $postCount = $user->posts_count;
+            @endphp
             <div class="team-card">
-                <div class="team-avatar" style="background:#C0392B">JL</div>
-                <div class="team-name">Jacklyn Lueilwitz</div>
-                <div class="team-role">Rédactrice en chef</div>
-                <div class="team-articles">3 articles publiés</div>
+                <div class="team-avatar" style="background:#{{ substr(md5($user->name), 0, 6) }}">{{ $initials }}</div>
+                <div class="team-name">{{ $user->name }}</div>
+                <div class="team-role">Auteur</div>
+                <div class="team-articles">{{ $postCount }} {{ Str::plural('article publié', $postCount) }}</div>
             </div>
-            <div class="team-card">
-                <div class="team-avatar" style="background:#2E86AB">DT</div>
-                <div class="team-name">Dr. Travon Kirlin</div>
-                <div class="team-role">Auteur — Aperiam</div>
-                <div class="team-articles">2 articles publiés</div>
-            </div>
-            <div class="team-card">
-                <div class="team-avatar" style="background:#27AE60">AR</div>
-                <div class="team-name">Annetta Runolfsson</div>
-                <div class="team-role">Auteure — Vitae</div>
-                <div class="team-articles">2 articles publiés</div>
-            </div>
-            <div class="team-card">
-                <div class="team-avatar" style="background:#8E44AD">DS</div>
-                <div class="team-name">Dr. Jenifer Sipes</div>
-                <div class="team-role">Auteure — Optio</div>
-                <div class="team-articles">2 articles publiés</div>
-            </div>
-            <div class="team-card">
-                <div class="team-avatar" style="background:#E67E22">TL</div>
-                <div class="team-name">Mrs. Tia Lemke</div>
-                <div class="team-role">Auteure — Tenetur</div>
-                <div class="team-articles">2 articles publiés</div>
-            </div>
-            <div class="team-card">
-                <div class="team-avatar" style="background:#1ABC9C">JW</div>
-                <div class="team-name">Juwan Wiegand</div>
-                <div class="team-role">Auteur — Dignissimos</div>
-                <div class="team-articles">1 article publié</div>
-            </div>
-            <div class="team-card">
-                <div class="team-avatar" style="background:#2C3E50">OS</div>
-                <div class="team-name">Osborne Sanford</div>
-                <div class="team-role">Auteur — Optio</div>
-                <div class="team-articles">1 article publié</div>
-            </div>
-            <div class="team-card">
-                <div class="team-avatar" style="background:#7F8C8D">EM</div>
-                <div class="team-name">Esteban Murphy</div>
-                <div class="team-role">Auteur — Tenetur</div>
-                <div class="team-articles">1 article publié</div>
-            </div>
+            @endforeach
         </div>
     </div>
+    @endif
 
-    <!-- CONTACT CTA -->
     <div class="contact-section">
         <div>
             <h2 class="cta-title">Envie de <em>contribuer</em> ?</h2>
